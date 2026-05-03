@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+.viralboy/
+*.sqlite
+*.db
+.DS_Store
+venv/
+*.cookies
+*.log
+logs/

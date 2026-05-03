@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ (post.caption or 'post')[:40] }} - viralboy{% endblock %}
+{% block content %}
+  <p><a href="/">&larr; all posts</a></p>
+
+  <div class="card">
+    <h2>{{ post.platform }} post</h2>
+    <p>{% if post.permalink %}<a href="{{ post.permalink }}" target="_blank">{{ post.permalink }}</a>{% else %}<span class="muted">no permalink</span>{% endif %}</p>
+    <p class="muted">posted {{ post.posted_at or '?' }} - duration {{ post.duration_seconds or '?' }}s</p>
+    {% if post.caption %}<pre>{{ post.caption }}</pre>{% endif %}
+  </div>
+
+  {% if history %}
+  <div class="card">
+    <h2>Latest stats</h2>
+    {% set last = history[-1] %}
+    <div class="grid">
+      <div class="stat"><div class="k">views</div><div class="v">{{ last.views or '-' }}</div></div>
+      <div class="stat"><div class="k">likes</div><div class="v">{{ last.likes or '-' }}</div></div>
+      <div class="stat"><div class="k">comments</div><div class="v">{{ last.comments or '-' }}</div></div>
+      <div class="stat"><div class="k">shares</div><div class="v">{{ last.shares or '-' }}</div></div>
+      <div class="stat"><div class="k">saves</div><div class="v">{{ last.saves or '-' }}</div></div>
+      <div class="stat"><div class="k">reach</div><div class="v">{{ last.reach or '-' }}</div></div>
+    </div>
+    <p class="muted" style="margin-top:8px; font-size:11px;">last captured {{ last.captured_at }} - {{ history|length }} snapshot(s) total</p>
+  </div>
+
+  <div class="card">
+    <h2>History</h2>
+    <table>
+      <thead><tr><th>captured_at</th><th class="num">views</th><th class="num">likes</th><th class="num">comments</th><th class="num">shares</th></tr></thead>
+      <tbody>
+        {% for h in history %}
+        <tr>
+          <td class="muted">{{ h.captured_at }}</td>
+          <td class="num">{{ h.views or '-' }}</td>
+          <td class="num">{{ h.likes or '-' }}</td>
+          <td class="num">{{ h.comments or '-' }}</td>
+          <td class="num">{{ h.shares or '-' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% if brief %}
+  <div class="card">
+    <h2>Matched brief</h2>
+    <p><strong>{{ brief.title or brief.slug }}</strong> <span class="muted">({{ brief.language or 'lang?' }})</span></p>
+    {% if brief.hook %}<p><em>Hook:</em> {{ brief.hook }}</p>{% endif %}
+    <p class="muted" style="font-size:11px;">{{ brief.brief_path }}</p>
+    {% if post.local_video_path %}<p class="muted">video: {{ post.local_video_path }}</p>{% endif %}
+    {% if brief_data %}<pre>{{ brief_data | tojson(indent=2) }}</pre>{% endif %}
+  </div>
+  {% else %}
+  <div class="card"><h2>No brief matched</h2><p class="muted">Filename slug not found in caption/permalink.</p></div>
+  {% endif %}
+{% endblock %}

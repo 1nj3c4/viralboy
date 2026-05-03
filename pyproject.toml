@@ -1,0 +1,39 @@
+[project]
+name = "viralboy"
+version = "0.1.0"
+description = "Pull, store, and analyze Instagram + TikTok stats for marketing videos. Match posted videos back to local briefs and let Claude tell you why they popped or flopped."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "viralboy" }]
+license = { text = "MIT" }
+dependencies = [
+  "typer>=0.12",
+  "rich>=13",
+  "requests>=2.32",
+  "python-dotenv>=1.0",
+  "anthropic>=0.39",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "jinja2>=3.1",
+  "platformdirs>=4.2",
+  "instaloader>=4.13",
+  "browser-cookie3>=0.20",
+  "google-genai>=1.0",
+  "playwright>=1.45",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+viralboy = "viralboy.cli:app"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["viralboy*"]
+
+[tool.setuptools.package-data]
+"viralboy.dashboard" = ["templates/*.html", "static/*"]

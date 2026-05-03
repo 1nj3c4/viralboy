@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}viralboy{% endblock %}</title>
+  <style>
+    :root { --bg:#0b0d12; --panel:#141821; --line:#222a36; --fg:#e8edf2; --mut:#8a94a3; --acc:#7c5cff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif; }
+    a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
+    header { padding:18px 24px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:18px; }
+    header h1 { margin:0; font-size:18px; letter-spacing:.3px; }
+    header nav a { margin-right:14px; color:var(--mut); }
+    header nav a.active { color:var(--fg); }
+    main { padding:24px; max-width:1200px; margin:0 auto; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:18px; }
+    .card h2 { margin:0 0 12px; font-size:14px; color:var(--mut); text-transform:uppercase; letter-spacing:.6px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th,td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; }
+    th { color:var(--mut); font-weight:500; }
+    tr:hover td { background:#1a1f2b; }
+    .num { font-variant-numeric:tabular-nums; text-align:right; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; background:#1f2533; color:var(--mut); }
+    .pill.ig { background:#3a1c4a; color:#e599ff; }
+    .pill.tt { background:#0d3a3a; color:#3ee0e0; }
+    pre { background:#0a0d14; padding:12px; border-radius:8px; overflow:auto; border:1px solid var(--line); font-size:12px; white-space:pre-wrap; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
+    .stat { background:#10141d; padding:10px 12px; border-radius:8px; border:1px solid var(--line); }
+    .stat .k { color:var(--mut); font-size:11px; text-transform:uppercase; }
+    .stat .v { font-size:20px; font-variant-numeric:tabular-nums; }
+    .muted { color:var(--mut); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>viralboy</h1>
+    <nav>
+      <a href="/" class="{% if not platform %}active{% endif %}">All</a>
+      <a href="/?platform=instagram" class="{% if platform=='instagram' %}active{% endif %}">Instagram</a>
+      <a href="/?platform=tiktok" class="{% if platform=='tiktok' %}active{% endif %}">TikTok</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

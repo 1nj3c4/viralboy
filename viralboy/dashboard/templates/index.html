@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Posts {% if platform %}- {{ platform }}{% endif %}</h2>
+    {% if not rows %}
+      <p class="muted">No posts yet. Run <code>viralboy sync</code> in your terminal.</p>
+    {% else %}
+    <table>
+      <thead><tr>
+        <th>Platform</th><th>Posted</th><th>Caption</th>
+        <th class="num">Views</th><th class="num">Likes</th><th class="num">Comments</th><th class="num">Shares</th>
+        <th>Brief</th>
+      </tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td><span class="pill {{ 'ig' if r.platform=='instagram' else 'tt' }}">{{ r.platform }}</span></td>
+          <td class="muted">{{ r.posted_at or '-' }}</td>
+          <td><a href="/post/{{ r.id }}">{{ (r.caption or '')[:80] }}{% if r.caption and r.caption|length > 80 %}...{% endif %}</a></td>
+          <td class="num">{{ r.views or '-' }}</td>
+          <td class="num">{{ r.likes or '-' }}</td>
+          <td class="num">{{ r.comments or '-' }}</td>
+          <td class="num">{{ r.shares or '-' }}</td>
+          <td class="muted">{{ r.brief_path.split('/')[-1].rsplit('.',1)[0] if r.brief_path else '-' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Recent insights</h2>
+    {% if not insights %}
+      <p class="muted">None yet. Run <code>viralboy analyze</code>.</p>
+    {% else %}
+      {% for i in insights %}
+        <div style="margin-bottom:18px;">
+          <div class="muted" style="font-size:11px;">#{{ i.id }} - {{ i.generated_at }} - scope={{ i.scope }}</div>
+          <pre>{{ i.summary_md }}</pre>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Recent suggestions</h2>
+    {% if not suggestions %}
+      <p class="muted">None yet. Run <code>viralboy suggest</code>.</p>
+    {% else %}
+      {% for s in suggestions %}
+        <div style="margin-bottom:18px;">
+          <div class="muted" style="font-size:11px;">#{{ s.id }} - {{ s.generated_at }}</div>
+          <pre>{{ s.brief_md }}</pre>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <p class="muted" style="font-size:11px;">marketing dir: {{ marketing_dir }}</p>
+{% endblock %}
